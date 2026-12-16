@@ -9,7 +9,9 @@ Everything in it is placeholder content: *lorem ipsum* text, figures and tables 
 random numbers, and a made-up bibliography. Compile it once to see the finished result
 (`Thesis.pdf`), then replace the pieces with your own.
 
-It was written for an Economics PhD, but nothing in it is field-specific.
+It was written for the Ph.D. in Economics at the **Geneva School of Economics and
+Management (GSEM, University of Geneva)** and is pre-filled with that institution, but
+nothing in it is field-specific: change the metadata (section 4.1) to use it elsewhere.
 
 ---
 
@@ -101,8 +103,8 @@ Edit the **Metadata** block in `Thesis.tex`:
 \newcommand{\disstitle}{Essays in Lorem Ipsum Economics}
 \newcommand{\dissauthor}{Jane Doe}
 \newcommand{\dissdate}{Month Year}
-\newcommand{\dissuniversity}{University of Somewhere}
-\newcommand{\dissschool}{School of Economics and Management}
+\newcommand{\dissuniversity}{University of Geneva}
+\newcommand{\dissschool}{Geneva School of Economics and Management}
 \newcommand{\dissdegree}{Ph.D. in Economics}
 ```
 
