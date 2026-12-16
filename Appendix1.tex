@@ -1,0 +1,33 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Graph & Table path (re-set: we are back to Chapter 1 material)
+\graphicspath{{Chapter1/figures/}}
+\renewcommand{\tablepath}{Chapter1/tables}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{app:ch1}
+
+% NOTE: with chapterbib, citations in the appendices are NOT resolved
+% (the appendices are outside the \include'd chapter files).
+% Cite in the chapter text, or see README.md for alternatives.
+
+\section{Additional Tables}
+
+\lipsum[21][1-4]
+
+\mytable
+{0.7}
+{0.7}
+{Balance Test}
+{tab:ch1_balance}
+{\tablepath/balance.tex}
+{Each row reports the coefficient from a separate regression of a predetermined characteristic on the treatment variable, conditional on fixed effects. Standard errors in parentheses. * p<0.10, ** p<0.05, *** p<0.01.}
+
+\newpage
+\section{Additional Figures}
+
+\myfigure
+{.8}
+{.8}
+{Non-Linear Effects}
+{fig:ch1_nonlin}
+{fig_nonlinear.png}
+{Marginal effects and 90\% confidence intervals evaluated at different deciles of the treatment distribution. Fake data.}

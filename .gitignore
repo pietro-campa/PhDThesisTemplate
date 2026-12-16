@@ -1,0 +1,29 @@
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.lof
+*.lot
+*.toc
+*.out
+*.synctex.gz
+*.synctex(busy)
+*.run.xml
+*-blx.bib
+*.bcf
+*.nav
+*.snm
+*.vrb
+
+# Python
+__pycache__/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Thesis.pdf is intentionally NOT ignored, so people can preview the template on GitHub.

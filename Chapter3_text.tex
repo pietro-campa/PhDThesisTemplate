@@ -1,0 +1,107 @@
+% =====================================================================
+%  Chapter 3 -- body text.
+%  Shows: lists, a map-style figure, a 2x2 grid of sub-figures,
+%  and a plain table/figure environment without the \mytable/\myfigure macros.
+% =====================================================================
+
+\section{Introduction}
+\label{sec:ch3_intro}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit \citep{consectetur2012, lorem2020}. \lipsum[30]
+\par
+Our contribution is threefold:
+\begin{enumerate}
+  \item we construct a new measure of lorem exposure;
+  \item we show that ipsum shocks have persistent effects on dolor;
+  \item we document heterogeneity by age at exposure \citep{adipiscing2023}.
+\end{enumerate}
+
+\section{Institutional Setting and Data}
+\label{sec:ch3_data}
+
+\lipsum[31]
+\par
+Figure~\ref{fig:ch3_map} shows the geographical distribution of treated areas.
+
+\begin{figure}[H]
+  \centering
+  \caption{Treated Areas}
+  \label{fig:ch3_map}
+  \includegraphics[width=0.8\textwidth]{fig_map.png}
+  \par
+  \begin{minipage}{0.8\textwidth}\small \justify \setstretch{0.8}
+    \vspace{0.5em}
+    \emph{Note:} Shaded cells represent areas exposed to the lorem shock. Fake data. This figure uses a plain \texttt{figure} environment rather than \texttt{\textbackslash myfigure}, for full control over the layout.
+  \end{minipage}
+\end{figure}
+
+Table~\ref{tab:ch3_desc} reports descriptive statistics for treated and control individuals.
+
+\mytable
+{0.8}
+{0.8}
+{Descriptive Statistics by Treatment Status}
+{tab:ch3_desc}
+{\tablepath/descriptives.tex}
+{Means with standard deviations in brackets. The last column reports the p-value of a test of equality of means. Fake data.}
+
+\section{Empirical Strategy}
+\label{sec:ch3_strategy}
+
+We estimate a staggered difference-in-differences model:
+\begin{equation}
+  Y_{it} = \alpha_i + \lambda_t + \sum_{k \neq -1} \beta_k \, \mathbbm{1}\{t - E_i = k\} + \varepsilon_{it},
+  \label{eq:ch3_did}
+\end{equation}
+where $E_i$ is the period in which individual $i$ is first exposed. \lipsum[32][1-5]
+
+\section{Results}
+\label{sec:ch3_results}
+
+Figure~\ref{fig:ch3_grid} reports the estimates of $\beta_k$ in equation~\eqref{eq:ch3_did} for four outcomes. \lipsum[33][1-4]
+
+\begin{figure}[H]
+  \centering
+  \caption{The Effect of the Shock on Four Outcomes}
+  \label{fig:ch3_grid}
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_event_1.pdf}
+    \caption{Lorem}
+  \end{subfigure}
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_event_2.pdf}
+    \caption{Ipsum}
+  \end{subfigure}
+
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_event_3.pdf}
+    \caption{Dolor}
+  \end{subfigure}
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_event_4.pdf}
+    \caption{Sit amet}
+  \end{subfigure}
+  \par
+  \small \justify \setstretch{0.8}
+  \vspace{0.5em}
+  \emph{Note:} Each panel reports event-study estimates with 95\% confidence intervals. Period $-1$ is the omitted category. Fake data.
+\end{figure}
+
+Table~\ref{tab:ch3_did} summarizes the average effects. \lipsum[34][1-3]
+
+\mytable
+{0.9}
+{0.9}
+{Average Treatment Effects}
+{tab:ch3_did}
+{\tablepath/did_results.tex}
+{Average treatment effect on the treated, aggregated across cohorts. Standard errors clustered at the area level in parentheses. * p<0.10, ** p<0.05, *** p<0.01.}
+
+\section{Conclusion}
+\label{sec:ch3_conclusion}
+
+\lipsum[35-36]

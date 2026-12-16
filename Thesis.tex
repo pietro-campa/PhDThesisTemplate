@@ -1,0 +1,215 @@
+% =====================================================================
+%  PhD Thesis Template -- "paper-based" (cumulative) dissertation
+%  ---------------------------------------------------------------
+%  Main file. Compile THIS file (see README.md for instructions).
+%
+%  Structure:
+%    Thesis.tex            <- you are here: preamble, front matter, order of chapters
+%    MainBody/             <- title page, committee, abstracts, quote, acknowledgements
+%    ChapterN.tex          <- chapter "wrapper": title, authors, abstract, bibliography
+%    ChapterN_text.tex     <- the actual paper (sections, figures, tables)
+%    ChapterN/figures/     <- images for chapter N (png, pdf, jpg)
+%    ChapterN/tables/      <- .tex tables for chapter N (e.g. esttab / outreg output)
+%    AppendixN.tex         <- appendix to chapter N
+%    biblio.bib            <- one shared BibTeX database for every chapter
+% =====================================================================
+
+\documentclass[12pt]{report}
+
+% ------------------------------
+% Packages
+% ------------------------------
+\usepackage[utf8]{inputenc}    % UTF-8 support
+\usepackage[T1]{fontenc}       % Better fonts
+\usepackage{lipsum}            % Dummy text -- delete once you have real text
+\usepackage{setspace}          % Line spacing
+\usepackage{geometry}          % Page margins
+\usepackage[sectionbib]{natbib}% Author-year citations: \citet{}, \citep{}
+\usepackage{chapterbib}        % One bibliography per chapter (each chapter is a paper)
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{etoolbox}
+\usepackage{amsfonts, amsmath, bbm}
+\usepackage{multicol}
+\usepackage[italic,eulergreek]{mathastext}
+\usepackage{float}             % [H] placement for figures/tables
+\usepackage{booktabs}
+\usepackage{subcaption}        % Sub-figures
+\usepackage{xcolor}
+\usepackage{ragged2e}          % \justify
+\usepackage{pdflscape}         % Landscape pages for wide tables
+\usepackage{hyperref}          % PDF metadata and clickable links (load near the end)
+
+% ------------------------------
+% Page layout
+% ------------------------------
+\geometry{
+  a4paper,
+  left=2cm,
+  right=2cm,
+  top=3cm,
+  bottom=3cm
+}
+\onehalfspacing   % common for dissertations
+
+% ------------------------------
+% Metadata  -- EDIT ME
+% ------------------------------
+\newcommand{\disstitle}{Essays in Lorem Ipsum Economics}
+\newcommand{\dissauthor}{Jane Doe}
+\newcommand{\dissdate}{Month Year}
+\newcommand{\dissuniversity}{University of Somewhere}
+\newcommand{\dissschool}{School of Economics and Management}
+\newcommand{\dissdegree}{Ph.D. in Economics}
+
+\hypersetup{
+  pdftitle={\disstitle},
+  pdfauthor={\dissauthor},
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black
+}
+
+% Folder where each chapter keeps its tables (re-set at the top of each chapter)
+\newcommand{\tablepath}{Chapter1/tables}
+
+% ------------------------------
+% Standardized Table formatting
+% ------------------------------
+\newcommand{\mytable}[6]{%
+  \begin{table}[H]
+    \captionsetup{width=#2\textwidth}
+    \caption{#3 \label{#4}}
+    \centering
+    \resizebox*{#1\textwidth}{!}{%
+      \input{#5}
+    }
+    \par
+    \begin{minipage}{#2\textwidth} \footnotesize \setstretch{0.8}
+      \emph{Note:} #6
+    \end{minipage}
+  \end{table}
+}
+% Usage:
+%\mytable
+%  {#1 table width as ratio of text width, from 0 to 1}
+%  {#2 caption & note width as ratio of text width, from 0 to 1}
+%  {#3 title of the table}
+%  {#4 label for the table (use with \ref{})}
+%  {#5 path to the table file, e.g. \tablepath/regression.tex}
+%  {#6 note text}
+
+% ------------------------------
+% Standardized Figure formatting
+% ------------------------------
+\newcommand{\myfigure}[6]{%
+  \begin{figure}[H]
+    \captionsetup{width=#2\textwidth}
+    \caption{#3 \label{#4}}
+    \centering
+    \includegraphics[width=#1\textwidth]{#5}
+    \par
+    \begin{minipage}{#2\textwidth} \footnotesize \setstretch{0.8}
+      \vspace{0.5em}
+      \emph{Note:} #6
+    \end{minipage}
+  \end{figure}
+}
+% Usage:
+%\myfigure
+%  {#1 figure width as ratio of text width (e.g. .9)}
+%  {#2 caption & note width}
+%  {#3 caption text}
+%  {#4 label}
+%  {#5 file name of the image, looked up in the chapter's \graphicspath}
+%  {#6 note text}
+
+% ------------------------------
+% Begin document
+% ------------------------------
+\begin{document}
+\pagenumbering{roman}
+
+% Title page
+\input{MainBody/titlepage.tex}
+\clearpage
+
+% Thesis Committee
+\section*{\phantomsection}
+\addcontentsline{toc}{section}{Thesis Committee}
+\input{MainBody/committee.tex}
+\cleardoublepage
+
+% Abstract & Preface, in English
+\section*{\phantomsection}
+\addcontentsline{toc}{section}{Preface}
+\input{MainBody/AbstractEN.tex}
+\newpage
+
+% Abstract & Preface, in a second language (delete if not required)
+\section*{\phantomsection}
+\addcontentsline{toc}{section}{Préface}
+\input{MainBody/AbstractFR.tex}
+\newpage
+
+% A quote you like (optional)
+\input{MainBody/quote.tex}
+\newpage
+
+% Acknowledgements
+\section*{\phantomsection}
+\addcontentsline{toc}{section}{Acknowledgements}
+\input{MainBody/Thanksto.tex}
+\cleardoublepage
+
+% Table of contents
+\tableofcontents
+\cleardoublepage
+
+% List of figures/tables
+\listoffigures
+\listoftables
+\cleardoublepage
+
+% ------------------------------
+% Chapters
+% ------------------------------
+% switch to arabic numbering for pages
+\pagenumbering{arabic}
+% Add vertical space in ToC
+\addtocontents{toc}{\protect\vspace{0.5cm}}
+
+% Tip: while writing, compile only one chapter by uncommenting e.g.
+%\includeonly{Chapter2}
+
+\include{Chapter1}   % single-author job market paper
+\include{Chapter2}   % co-authored short paper
+\include{Chapter3}   % co-authored paper with maps/event studies
+
+% ------------------------------
+% Appendices
+% ------------------------------
+\addtocontents{toc}{\protect\vspace{2cm}}
+\appendix   % from here on chapters are numbered A, B, C, ...
+
+\chapter{Appendix to the First Chapter}
+\addtocontents{lof}{\vspace{1em}}
+\addtocontents{lof}{\noindent\textbf{Appendix to Chapter 1}\par}
+\addtocontents{lot}{\vspace{1em}}
+\addtocontents{lot}{\noindent\textbf{Appendix to Chapter 1}\par}
+\input{Appendix1.tex}
+
+\chapter{Appendix to the Second Chapter}
+\addtocontents{lof}{\vspace{1em}}
+\addtocontents{lof}{\noindent\textbf{Appendix to Chapter 2}\par}
+\input{Appendix2.tex}
+
+\chapter{Appendix to the Third Chapter}
+\addtocontents{lof}{\vspace{1em}}
+\addtocontents{lof}{\noindent\textbf{Appendix to Chapter 3}\par}
+\addtocontents{lot}{\vspace{1em}}
+\addtocontents{lot}{\noindent\textbf{Appendix to Chapter 3}\par}
+\input{Appendix3.tex}
+
+\end{document}

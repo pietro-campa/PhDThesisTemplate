@@ -1,0 +1,145 @@
+% =====================================================================
+%  Chapter 1 -- body text.
+%  This file shows the most common building blocks:
+%   citations (\citet, \citep), footnotes, equations, cross-references,
+%   tables with \mytable, figures with \myfigure, side-by-side sub-figures,
+%   and a landscape table.
+% =====================================================================
+
+\section{Introduction}
+\label{sec:ch1_intro}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit \citep{lorem2020, ipsum2018}. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. As first noted by \citet{dolor2015}, ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\footnote{Footnotes work as usual. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore \citep[see also][p.~12]{sit2021}.}
+\par
+\lipsum[6-7]
+\par
+I find that a one-unit increase in \emph{lorem} increases \emph{ipsum} by $0.08$ units (Table~\ref{tab:ch1_main}). This effect is as large as $42\%$ of the baseline correlation. Section~\ref{sec:ch1_data} describes the data, Section~\ref{sec:ch1_strategy} the empirical strategy, Section~\ref{sec:ch1_results} presents the results, and Section~\ref{sec:ch1_conclusion} concludes.
+\par
+\textbf{Related literature.} This paper contributes to three strands of literature. First, the work on lorem ipsum \citep{amet2019, consectetur2012}. Second, the literature on dolor sit amet \citep{adipiscing2023}. Third, \lipsum[8][1-4]
+
+% ---------------------------------------------------------------------
+\section{Data}
+\label{sec:ch1_data}
+
+\lipsum[9]
+\par
+Table~\ref{tab:ch1_summary} reports summary statistics. Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+\mytable
+{0.75}
+{0.75}
+{Summary Statistics}
+{tab:ch1_summary}
+{\tablepath/summary_stats.tex}
+{The table reports means and standard deviations of the main variables. Lorem ipsum dolor sit amet, consectetur adipiscing elit. All monetary values in 2020 USD.}
+
+\lipsum[10]
+
+% ---------------------------------------------------------------------
+\section{Empirical Strategy}
+\label{sec:ch1_strategy}
+
+\lipsum[11][1-5]
+I estimate the following model:
+\begin{equation}
+  Y_{i s c} = \alpha + \beta \, \bar{X}_{-i, s c} + \gamma X_{i} + \delta_s + \tau_c + \varepsilon_{i s c},
+  \label{eq:ch1_main}
+\end{equation}
+where $Y_{isc}$ is the outcome of individual $i$ in group $s$ and cohort $c$, $\bar{X}_{-i,sc}$ is the leave-one-out mean of lorem among $i$'s peers, and $\delta_s$ and $\tau_c$ are group and cohort fixed effects. The coefficient of interest is $\beta$ in equation~\eqref{eq:ch1_main}.
+\par
+Identification relies on the following assumption:
+\begin{align}
+  \mathbb{E}\left[\varepsilon_{isc} \mid \bar{X}_{-i,sc}, X_i, \delta_s, \tau_c\right] &= 0. \label{eq:ch1_ident}
+\end{align}
+\lipsum[12]
+
+\myfigure
+{.75}
+{.75}
+{Lorem by Ipsum: Binned Scatter Plot}
+{fig:ch1_binscatter}
+{fig_binscatter.png}
+{The figure plots the average outcome within 20 equal-sized bins of the treatment variable, together with a linear fit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fake data.}
+
+% ---------------------------------------------------------------------
+\section{Results}
+\label{sec:ch1_results}
+
+Table~\ref{tab:ch1_main} reports the main estimates of equation~\eqref{eq:ch1_main}. \lipsum[13][1-6]
+
+\mytable
+{0.85}
+{0.85}
+{Main Results}
+{tab:ch1_main}
+{\tablepath/main_results.tex}
+{Estimates from separate OLS regressions. The dependent variable is lorem at age 30. Standard errors clustered at the group level in parentheses. * p<0.10, ** p<0.05, *** p<0.01.}
+
+\lipsum[14]
+
+\subsection{Dynamic Effects}
+
+Figure~\ref{fig:ch1_eventstudy} shows the event-study estimates. \lipsum[15][1-5]
+
+\myfigure
+{.8}
+{.8}
+{Event Study: Dynamic Effect of Lorem on Ipsum}
+{fig:ch1_eventstudy}
+{fig_eventstudy.pdf}
+{The figure reports point estimates and 95\% confidence intervals from an event-study specification. Period $-1$ is the omitted category. Fake data.}
+
+\subsection{Distribution of the Treatment}
+
+Figure~\ref{fig:ch1_hist} shows two panels side by side, using the \texttt{subcaption} package. Panel~\ref{fig:ch1_hist_a} reports the raw distribution, and Panel~\ref{fig:ch1_hist_b} the residualized one. \lipsum[16][1-3]
+
+\begin{figure}[H]
+  \centering
+  \caption{Distribution of the Treatment Variable}
+  \label{fig:ch1_hist}
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{fig_hist_a.png}
+    \caption{Raw}
+    \label{fig:ch1_hist_a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{fig_hist_b.png}
+    \caption{Residualized}
+    \label{fig:ch1_hist_b}
+  \end{subfigure}
+  \par\vspace{0.5em}
+  \begin{minipage}{\textwidth}\footnotesize \setstretch{0.8}
+    \emph{Note:} Panel (a) plots the raw distribution of lorem. Panel (b) plots residuals from a regression on group and cohort fixed effects. Fake data.
+  \end{minipage}
+\end{figure}
+
+\subsection{Heterogeneity}
+
+Table~\ref{tab:ch1_het} is too wide for a portrait page, so it is placed on a landscape page using \texttt{pdflscape}. \lipsum[17][1-4]
+
+\begin{landscape}
+\mytable
+{1}
+{1}
+{Heterogeneous Effects}
+{tab:ch1_het}
+{\tablepath/heterogeneity_wide.tex}
+{Each column reports estimates from a separate regression on the indicated subsample. Standard errors in parentheses. * p<0.10, ** p<0.05, *** p<0.01.}
+\end{landscape}
+
+% ---------------------------------------------------------------------
+\section{Robustness}
+\label{sec:ch1_robustness}
+
+\lipsum[18]
+\par
+Additional robustness checks are reported in Appendix~\ref{app:ch1}: Table~\ref{tab:ch1_balance} shows a balance test and Figure~\ref{fig:ch1_nonlin} shows non-linear effects.
+
+% ---------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:ch1_conclusion}
+
+\lipsum[19-20]

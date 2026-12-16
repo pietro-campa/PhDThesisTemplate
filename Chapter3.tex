@@ -1,0 +1,49 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Graph & Table path for this chapter
+\graphicspath{{Chapter3/figures/}}
+\renewcommand{\tablepath}{Chapter3/tables}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Set title
+\newcommand{\thirdchtitle}{Consectetur Adipiscing: Long-Term Impact of Early-Life Lorem}
+
+% Add chapter to ToC and mark it
+\refstepcounter{chapter}
+\addcontentsline{toc}{chapter}{\thechapter\quad \thirdchtitle}
+\markboth{\thirdchtitle}{\thirdchtitle}
+
+% Headers in the List of Figures / Tables
+\addtocontents{lof}{\vspace{1em}}
+\addtocontents{lof}{\noindent\textbf{Chapter 3}\par}
+\addtocontents{lot}{\vspace{0.5em}}
+\addtocontents{lot}{\noindent\textbf{Chapter 3}\par}
+
+% ----------------------------------
+% Front page of the chapter
+% ----------------------------------
+\begin{center}
+  {\bfseries \Large \thirdchtitle}\vspace{1cm}
+\end{center}
+\begin{center}
+  \begin{tabular}{ccc}
+  Coauthor One & \dissauthor & Coauthor Two\\
+  \textit{University A} & \textit{\dissuniversity} & \textit{University B}
+  \end{tabular}
+\end{center}
+\vspace{1cm}
+{\bfseries Abstract: }\input{Abstract3.tex}
+
+\newpage
+\input{Chapter3_text.tex}
+
+% ----------------------------------
+% Bibliography of this chapter
+% ----------------------------------
+\newpage
+\section{References}
+
+\begingroup
+\renewcommand{\section}[2]{}
+\bibliographystyle{apalike}
+\bibliography{biblio}
+\endgroup

@@ -1,0 +1,17 @@
+{
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\begin{tabular}{l*{8}{c}}
+\toprule
+ & All & Female & Male & Low SES & Mid SES & High SES & Urban & Rural \\
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\midrule
+Peers' Lorem & -0.004\sym{} & 0.031\sym{} & 0.044\sym{***} & 0.193\sym{***} & 0.152\sym{***} & 0.165\sym{***} & 0.089\sym{***} & 0.210\sym{***} \\
+ & (0.024) & (0.026) & (0.009) & (0.023) & (0.021) & (0.016) & (0.016) & (0.023) \\[0.3em]
+Own Lorem & 0.071\sym{**} & 0.029\sym{} & 0.098\sym{***} & 0.038\sym{} & 0.126\sym{***} & -0.063\sym{***} & -0.021\sym{} & -0.012\sym{} \\
+ & (0.029) & (0.029) & (0.030) & (0.029) & (0.022) & (0.016) & (0.018) & (0.025) \\[0.3em]
+\midrule
+Observations & 69,014 & 81,095 & 154,968 & 161,299 & 308,881 & 222,253 & 49,543 & 323,883 \\
+Fixed effects & Yes & Yes & Yes & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+}

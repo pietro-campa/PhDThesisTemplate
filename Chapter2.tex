@@ -1,0 +1,59 @@
+% Start Chapter 2 on a new page of the Table of Contents (optional)
+\addtocontents{toc}{\protect\pagebreak}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Graph & Table path for this chapter
+\graphicspath{{Chapter2/figures/}}
+\renewcommand{\tablepath}{Chapter2/tables}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Set title
+\newcommand{\secondchtitle}{Dolor Sit Amet: an Exploratory Analysis}
+
+% Add chapter to ToC and mark it
+\refstepcounter{chapter}
+\addcontentsline{toc}{chapter}{\thechapter\quad \secondchtitle}
+\markboth{\secondchtitle}{\secondchtitle}
+
+% Headers in the List of Figures / Tables
+\addtocontents{lof}{\vspace{1em}}
+\addtocontents{lof}{\noindent\textbf{Chapter 2}\par}
+\addtocontents{lot}{\vspace{0.5em}}
+\addtocontents{lot}{\noindent\textbf{Chapter 2}\par}
+
+% ----------------------------------
+% Front page of the chapter (co-authored paper)
+% ----------------------------------
+\begin{center}
+  {\bfseries \Large \secondchtitle}\vspace{1cm}
+\end{center}
+\begin{center}
+  \begin{tabular}{ccc}
+  Coauthor One & \dissauthor & Coauthor Two\\
+  \textit{University A} & \textit{\dissuniversity} & \textit{University B}
+  \end{tabular}
+  \vspace{0.3cm}\\
+  \begin{tabular}{cc}
+  Coauthor Three & Coauthor Four\\
+  \textit{University C} & \textit{University D}
+  \end{tabular}
+  \vspace{1cm}\\
+  As published in Month Year in the \\ \textit{Journal of Lorem Ipsum}.
+\end{center}
+
+{\bfseries Abstract: }\input{Abstract2.tex}
+
+\newpage
+\input{Chapter2_text.tex}
+
+% ----------------------------------
+% Bibliography of this chapter
+% ----------------------------------
+\newpage
+\section{References}
+
+\begingroup
+\renewcommand{\section}[2]{}
+\bibliographystyle{apalike}
+\bibliography{biblio}
+\endgroup

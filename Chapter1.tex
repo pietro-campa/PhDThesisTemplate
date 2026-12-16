@@ -1,0 +1,62 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Graph & Table path for this chapter
+\graphicspath{{Chapter1/figures/}}
+\renewcommand{\tablepath}{Chapter1/tables}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Set title
+\newcommand{\firstchtitle}{Lorem Ipsum: Dolor Sit Amet and Consectetur Adipiscing}
+
+% Add chapter to ToC and mark it.
+% (We do not use \chapter{} so each chapter starts like a paper,
+%  with its own title block instead of a big "Chapter 1" page.)
+\refstepcounter{chapter}
+\addcontentsline{toc}{chapter}{\thechapter\quad \firstchtitle}
+\markboth{\firstchtitle}{\firstchtitle}
+
+% Headers in the List of Figures / Tables
+\addtocontents{lof}{\vspace{1em}}
+\addtocontents{lof}{\noindent\textbf{Chapter 1}\par}
+\addtocontents{lot}{\noindent\textbf{Chapter 1}\par}
+
+% ----------------------------------
+% Front page of the chapter
+% ----------------------------------
+\begin{spacing}{2}
+\begin{center}
+  {\bfseries \Large \firstchtitle}\vspace{1cm}
+\end{center}
+\end{spacing}
+
+\vspace{-0.5cm}
+\begin{center}
+  \begin{tabular}{c}
+  \dissauthor \\
+  \textit{\dissuniversity}\\
+  Job Market Paper
+  \end{tabular}
+  \vspace{1cm}
+\end{center}
+
+{\bfseries Abstract: }\input{Abstract_Ch1.tex}
+
+\vfill
+\input{Ch1_Acknowledgments.tex}
+
+% ----------------------------------
+% Text
+% ----------------------------------
+\newpage
+\input{Chapter1_text.tex}
+
+% ----------------------------------
+% Bibliography of this chapter
+% ----------------------------------
+\newpage
+\section{References}
+
+\begingroup
+\renewcommand{\section}[2]{}  % suppress the default bibliography heading
+\bibliographystyle{apalike}
+\bibliography{biblio}
+\endgroup

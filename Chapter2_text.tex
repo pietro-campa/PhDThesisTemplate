@@ -1,0 +1,83 @@
+% =====================================================================
+%  Chapter 2 -- body text (a short, co-authored paper).
+% =====================================================================
+
+\section{Introduction}
+\label{sec:ch2_intro}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit \citep{tempor2022, sed2010}. However, dolor sit amet has received far less attention, with the notable exception of \citet{elit2017}. \lipsum[22]
+
+\section{Data}
+\label{sec:ch2_data}
+
+\lipsum[23]
+\par
+We consider four bins of the initial outcome: {\it Poor} (below 600), {\it Fair} (601--660), {\it Good} (661--780), and {\it Very good} (above 780).\footnote{Lorem ipsum dolor sit amet, consectetur adipiscing elit, as in \citet{amet2019}.}
+
+\section{Life Cycle Profiles}
+\label{sec:ch2_lifecycle}
+
+Figure~\ref{fig:ch2_lifecycle} shows the evolution of the outcome by initial bin. \lipsum[24][1-4]
+
+\myfigure
+{.8}
+{.8}
+{Outcome by Age and Initial Bin}
+{fig:ch2_lifecycle}
+{fig_lifecycle.pdf}
+{The plot shows the evolution of the outcome by initial bin. 95\% confidence intervals shaded. Fake data.}
+
+This results in very high persistence of the initial bins (Figure~\ref{fig:ch2_heatmap}). \lipsum[25][1-3]
+
+\myfigure
+{.65}
+{.8}
+{Persistence of Initial Bins}
+{fig:ch2_heatmap}
+{fig_heatmap.pdf}
+{Transition matrix from initial bins (rows) to final bins (columns). Each cell reports the share of individuals; color intensity is proportional to the share. Fake data.}
+
+\newpage
+\section{Inter-generational Linkages}
+\label{sec:ch2_linkages}
+
+We report the estimates in Table~\ref{tab:ch2_reg}. \lipsum[26][1-5]
+
+\mytable
+{0.5}
+{0.7}
+{Initial Outcome and History}
+{tab:ch2_reg}
+{\tablepath/regression.tex}
+{Estimates from separate OLS regressions. Dependent variable is the initial outcome. SEs in parentheses. * p<0.10, ** p<0.05, *** p<0.01.}
+
+\section{Other Outcomes}
+\label{sec:ch2_other}
+
+Figure~\ref{fig:ch2_panels} shows two related outcomes. \lipsum[27][1-4]
+
+\begin{figure}[H]
+  \centering
+  \caption{Evolution of Secondary Outcomes}
+  \label{fig:ch2_panels}
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{fig_panel_a.pdf}
+    \caption{Extensive margin}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{fig_panel_b.pdf}
+    \caption{Intensive margin}
+  \end{subfigure}
+  \par\vspace{0.5em}
+  \begin{minipage}{\textwidth}\footnotesize \setstretch{0.8}
+    \emph{Note:} Average outcome by initial bin and age, with 95\% confidence intervals shaded. Fake data.
+  \end{minipage}
+\end{figure}
+
+\section{Conclusions}
+\label{sec:ch2_conclusion}
+
+\lipsum[28]
